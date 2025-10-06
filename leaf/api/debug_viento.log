@@ -1,0 +1,42 @@
+Array
+(
+    [version] => 3.0
+    [user] => insitra_texocotitla_leo
+    [dateGenerated] => 2025-10-05T20:43:24Z
+    [status] => OK
+    [data] => Array
+        (
+            [0] => Array
+                (
+                    [parameter] => wind_speed_FL30:kmh
+                    [coordinates] => Array
+                        (
+                            [0] => Array
+                                (
+                                    [lat] => 19.346391
+                                    [lon] => -102.929444
+                                    [dates] => Array
+                                        (
+                                            [0] => Array
+                                                (
+                                                    [date] => 2025-10-04T00:00:00Z
+                                                    [value] => 5.3
+                                                )
+
+                                            [1] => Array
+                                                (
+                                                    [date] => 2025-10-05T00:00:00Z
+                                                    [value] => 9.5
+                                                )
+
+                                        )
+
+                                )
+
+                        )
+
+                )
+
+        )
+
+)

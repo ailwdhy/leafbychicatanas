@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Visión - L.E.A.F.</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500&display=swap');
+
+        :root {
+            --color-background: #FDFDF2;
+            --color-green-dark: #388E3C;
+            --color-text-dark: #212121;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text-dark);
+            padding: 20px;
+        }
+
+        /* --- Encabezado Consistente --- */
+        .simple-header {
+            padding: 0 20px;
+            max-width: 1100px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+        .logo-main-text {
+            font-weight: 500;
+            font-size: 1.4em;
+            letter-spacing: 2px;
+            color: var(--color-green-dark);
+        }
+        .logo-subtitle {
+            font-size: 0.6em;
+            font-weight: 400;
+            color: var(--color-text-dark);
+            letter-spacing: 0.2px;
+            margin-top: 2px;
+        }
+        
+        /* --- Contenedor Principal Estilo Tarjeta --- */
+        .content-card {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 50px;
+            background-color: var(--color-background);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-radius: 15px;
+        }
+
+        /* --- Columna de Texto --- */
+        .text-content {
+            flex: 1.5;
+        }
+
+        .text-content h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.5em;
+            color: var(--color-text-dark);
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .text-content p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        /* --- Columna de Imagen --- */
+        .image-content {
+            flex: 1;
+        }
+
+        .image-content img {
+            width: 100%;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- Responsividad --- */
+        @media (max-width: 900px) {
+            body {
+                padding: 10px;
+            }
+            .content-card {
+                flex-direction: column;
+                padding: 30px;
+                gap: 30px;
+                margin: 10px auto;
+            }
+            .text-content h1 {
+                font-size: 2.8em;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header class="simple-header">
+        <div class="logo">
+            <span class="logo-main-text">L.E.A.F.</span>
+            <span class="logo-subtitle">Landscape Ecology Analysis of Flowering</span>
+        </div>
+    </header>
+
+    <main class="content-card">
+        <div class="text-content">
+            <h1>Nuestra Visión</h1>
+            <p>
+                Nuestra visión es desarrollar una plataforma de monitoreo y análisis climático que no solo sea tecnológicamente avanzada, sino también intuitiva y accesible. Buscamos establecer un estándar de excelencia, integrando una gama completa de variables climáticas y utilizando modelos de aprendizaje automático para correlacionar datos con fenómenos biológicos cruciales como la fenología de la flora.
+            </p>
+             <p>
+                A través de una interfaz clara, nuestro objetivo es democratizar la información climática, convirtiéndola en una herramienta útil para apoyar la toma de decisiones estratégicas en agricultura de precisión, conservación y gestión ecológica, contribuyendo así a un futuro más informado y sostenible.
+            </p>
+        </div>
+        <div class="image-content">
+            <img src="imagenes/Logo.jpeg" alt="Persona cuidando plantas en un invernadero">
+        </div>
+    </main>
+
+</body>
+</html>

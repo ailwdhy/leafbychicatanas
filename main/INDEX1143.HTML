@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L.E.A.F. - Descubre la Naturaleza</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500&display=swap');
+
+        :root {
+            --color-background: #FDFDF2;
+            --color-main-yellow: #FFC107;
+            --color-accent-orange: #FF6F00;
+            --color-green-light: #8BC34A;
+            --color-green-dark: #388E3C;
+            --color-text-dark: #212121;
+            --color-dark-green-bg: #1A531A;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text-dark);
+        }
+
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: rgba(253, 253, 242, 0.8);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: box-shadow 0.3s ease;
+        }
+        
+        body[data-scrolled="true"] header {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            position: absolute;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-main-text {
+            font-weight: 500;
+            font-size: 1.4em;
+            letter-spacing: 2px;
+            color: var(--color-green-dark);
+        }
+        .logo-subtitle {
+            font-size: 0.6em;
+            font-weight: 400;
+            color: var(--color-text-dark);
+            letter-spacing: 0.2px;
+            margin-top: 2px;
+        }
+
+        nav { 
+            display: flex;  
+            justify-content: center;  
+        }
+        nav a { margin: 0 15px; text-decoration: none; color: var(--color-text-dark); transition: color 0.3s ease; }
+        nav a:hover { color: var(--color-accent-orange); }
+        
+        .nav-icon {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .nav-icon svg { width: 32px; height: 32px; fill: var(--color-green-dark); }
+        
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background-color: var(--color-background);
+            color: var(--color-text-dark);
+        }
+
+        .hero-content { position: relative; z-index: 3; }
+
+        .hero-content h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 5em;
+            margin-bottom: 20px;
+            color: var(--color-green-dark);
+            opacity: 0;
+            animation: fadeIn 1.5s 0.2s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(20px); }
+        }
+
+        .hero-content p {
+            font-size: 1.3em;
+            max-width: 550px;
+            margin: 0 auto 30px auto;
+            line-height: 1.6;
+            color: var(--color-text-dark);
+        }
+
+        #interactive-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 2;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--color-main-yellow);
+            color: var(--color-text-dark);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1em;
+        }
+        
+        .btn:hover {
+            background-color: var(--color-accent-orange);
+            transform: scale(1.05);
+            color: var(--color-background);
+        }
+        
+        .about-section {
+            padding: 80px 40px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1200px;
+            margin: auto;
+        }
+        .about-content { flex: 1; }
+        .about-content h2 { font-family: 'Merriweather', serif; font-size: 3em; margin-top: 0; }
+        .about-content p { line-height: 1.7; margin-bottom: 30px; text-align: justify; }
+        .about-image { flex: 1; text-align: center; }
+        .about-image img { width: 100%; height: auto; display: block; transition: transform 0.4s ease; border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .about-image:hover img { transform: scale(1.05); }
+
+        .conocenos-section {
+            background-color: var(--color-dark-green-bg);
+            color: var(--color-background);
+            padding: 100px 40px;
+            text-align: center;
+        }
+        .conocenos-section h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.8em;
+            color: var(--color-background);
+            margin-bottom: 50px;
+            line-height: 1.2;
+        }
+        .conocenos-buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+        .conocenos-button {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 300px;
+            height: 180px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            text-decoration: none;
+            color: var(--color-background);
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.5em;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        .conocenos-button:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+        .conocenos-divider {
+            width: 100px;
+            height: 3px;
+            background-color: var(--color-main-yellow);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* ===== ESTILOS PARA LA NUEVA SECCIÓN DE VIDEO ===== */
+        .video-section {
+            background-color: var(--color-dark-green-bg);
+            color: var(--color-background);
+            padding: 100px 40px;
+            text-align: center;
+        }
+        .video-section h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.8em;
+            color: var(--color-background);
+            margin-bottom: 50px;
+            line-height: 1.2;
+        }
+        .video-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 900px; /* Ancho máximo para el video */
+            margin: auto;
+            padding-top: 56.25%; /* Proporción 16:9 */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-radius: 15px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        /* ================================================= */
+
+        footer { background-color: var(--color-text-dark); color: var(--color-background); text-align: center; padding: 30px 20px; font-size: 0.9em; }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background-color: var(--color-background);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 80%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: justify;
+            line-height: 1.6;
+        }
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #888;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+        .close-modal:hover {
+            color: #000;
+        }
+
+        @media (max-width: 900px) {
+            .about-section { flex-direction: column; text-align: center; }
+            .about-section.inverted .about-image { order: -1; }
+            .about-image { margin-top: 40px; }
+            .conocenos-buttons-container { flex-direction: column; align-items: center; }
+            .conocenos-button { width: 80%; max-width: 350px; }
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 15px 20px; }
+            .logo, .nav-icon { display: none; }
+            nav a { margin: 0 8px; font-size: 0.9em; }
+            .hero-content h1 { font-size: 3em; }
+            .hero-content p { font-size: 1em; }
+            .about-content h2, .conocenos-section h2, .video-section h2 { font-size: 2.5em; } /* Ajuste de título para video */
+            .conocenos-section, .video-section { padding: 60px 20px; } /* Ajuste de padding para video */
+        }
+    </style>
+</head>
+<body>
+
+    <header id="inicio">
+        <div class="logo">
+            <span class="logo-main-text">LEAF</span>
+            <span class="logo-subtitle">Landscape Ecology Analysis of Flowering</span>
+        </div>
+        <nav>
+            <a href="#acerca">¿Qué es LEAF?</a>
+            <a href="#zona-estudio">Zona de Estudio</a>
+            <a href="#conocenos">Acerca de LEAF</a> 
+            <a href="#equipo-section">Equipo</a>
+        </nav>
+        <div class="nav-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.85,2.15a9.82,9.82,0,0,0-13.7,13.7,9.82,9.82,0,0,0,13.7-13.7ZM12,20a8,8,0,0,1-3.23-15.42,1.3,1.3,0,0,1,1.08-.22,1.29,1.29,0,0,1,1,1A6.76,6.76,0,0,0,12,8a6.83,6.83,0,0,0,5.15-2.61,1.29,1.29,0,0,1,1-1,1.3,1.3,0,0,1,1.08,.22A8,8,0,0,1,12,20Z"/></svg>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <canvas id="interactive-canvas"></canvas>
+            <div class="hero-content">
+                <h1>Descubre la Naturaleza</h1>
+                <p>Explora el fascinante mundo de las plantas con nosotros y descubre su belleza y misterios.</p>
+                <a href="#acerca" class="btn">Explorar</a>
+            </div>
+        </section>
+
+        <section id="acerca" class="about-section">
+            <div class="about-content">
+                <h2>¿Qué es LEAF?</h2>
+                <p>
+                    LEAF (Landscape Ecology Analysis of Flowering) El proyecto surgió como respuesta a la creciente vulnerabilidad de los ecosistemas y la agricultura frente al cambio climático. Se identificó una necesidad crítica de cerrar la brecha entre los datos ambientales complejos y su aplicación práctica. La falta de información climática detallada, específica y accesible para la toma de decisiones por parte de agricultores, científicos y gestores ambientales, impulsó la creación de una plataforma que no solo recopila datos, sino que también los traduce en conocimiento útil.
+                </p>
+                <a href="IMPACTO.html" class="btn">Nuestro Impacto</a>
+            </div>
+            <div class="about-image">
+                <figure style="margin: 0;">
+                    <img src="https://www.gob.mx/cms/uploads/image/file/652429/12119914_10154288114754676_730526060793859344_o.jpg" alt="Floración en Oaxaca">
+                    <figcaption style="margin-top: 10px; font-style: italic; color: #555;">
+                        Floración en Oaxaca
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+	<section id="presentacion-video" class="video-section">
+  		<h2>Presentación del Proyecto</h2>
+  		<div class="video-container">
+    			<iframe 
+      			width="560" 
+      			height="315" 
+      			src="https://www.youtube.com/embed/w225BY35xEg?si=WfleLm_xaHJ8xpuc" 
+     			title="Video de presentación del proyecto LEAF" 
+      			frameborder="0"
+      			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      			allowfullscreen>
+   		</iframe>
+  		</div>
+	 </section>
+                <h2>Nuestra zona de estudio</h2>
+                <p>
+                    Se elige Oaxaca para el estudio de la floración por su alta biodiversidad, ya que es el estado con mayor riqueza floral y de ecosistemas en México, gracias a su diversidad de climas, suelos y geografía. La presencia de una vasta cantidad de especies de plantas, incluyendo muchas endémicas, y la existencia de diferentes tipos de vegetación desde selvas hasta matorrales y bosques de pino-encino, lo convierten en un laboratorio natural ideal para investigar la flora y sus procesos de floración.
+                </p>
+                <button id="open-modal-btn" class="btn">La superfloración</button>
+            </div>
+        </section>
+
+        <section id="conocenos" class="conocenos-section">
+            <h2>Acerca de L.E.A.F.</h2>
+            <div class="conocenos-buttons-container">
+                <a href="ACERCADEP.html" class="conocenos-button">
+                    Nuestro Objetivo
+                    <div class="conocenos-divider"></div>
+                </a>
+                <a href="mision.html" class="conocenos-button">
+                    Nuestra Misión
+                    <div class="conocenos-divider"></div>
+                </a>
+                <a href="vision.html" class="conocenos-button">
+                    Nuestra visión
+                    <div class="conocenos-divider"></div>
+                </a>
+            </div>
+        </section>
+
+        <section id="equipo-section" class="conocenos-section">
+            <h2>Conoce al equipo</h2>
+            <div class="conocenos-buttons-container">
+                <a href="expli.html" class="conocenos-button">
+                    Chicatanas
+                    <div class="conocenos-divider"></div>
+                </a>
+                <a href="equipo.html" class="conocenos-button">
+                    Integrantes 
+                    <div class="conocenos-divider"></div>
+                </a>
+                <a href="chicatanas.html" class="conocenos-button">
+                    Redes sociales
+                    <div class="conocenos-divider"></div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 LEAF Todos los derechos reservados.</p>
+    </footer>
+
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <button id="close-modal" class="close-modal">&times;</button>
+            <p>
+                Una superfloración es un evento natural poco común en el que una cantidad extraordinariamente grande de flores de diversas especies germinan y florecen de manera simultánea o casi simultánea en un área geográfica determinada. Este fenómeno convierte vastos paisajes, que normalmente son áridos o secos, en coloridos mares de flores.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Script del Canvas (sin cambios)
+        window.addEventListener('scroll', function() {
+            document.body.dataset.scrolled = window.scrollY > 10 ? 'true' : 'false';
+        });
+        const canvas = document.getElementById('interactive-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particlesArray = [];
+        const numberOfParticles = 70;
+        const mouse = { x: null, y: null };
+        window.addEventListener('mousemove', function(event){
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 5 + 3;
+                this.speedX = Math.random() * 1.5 - 0.75;
+                this.speedY = Math.random() * 1.5 - 0.75;
+                this.angle = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.angle += this.rotationSpeed;
+                if (mouse.x && mouse.y) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 100) {
+                       this.x += dx / 20;
+                       this.y += dy / 20;
+                    }
+                }
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(255, 193, 7, 0.7)';
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(this.size, this.size, 0, this.size * 2);
+                ctx.quadraticCurveTo(-this.size, this.size, 0, 0);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+        function init() {
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+        init();
+        animate();
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particlesArray = [];
+            init();
+        });
+
+        // ========= SCRIPT PARA EL MODAL (PESTAÑITA) =========
+        const openModalBtn = document.getElementById('open-modal-btn');
+        const closeModalBtn = document.getElementById('close-modal');
+        const modalOverlay = document.getElementById('modal-overlay');
+
+        openModalBtn.addEventListener('click', () => {
+            modalOverlay.style.display = 'flex';
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modalOverlay.style.display = 'none';
+        });
+
+        modalOverlay.addEventListener('click', (event) => {
+            if (event.target === modalOverlay) {
+                modalOverlay.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Equipo - L.E.A.F.</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto:wght@400;500&display=swap');
+
+        /* --- PALETA DE COLORES ACTUALIZADA (TEMA CLARO) --- */
+        :root {
+            --color-background: #FDFDF2;
+            --color-green-dark: #388E3C;
+            --color-text-dark: #212121;
+            --color-text-secondary: #616161;
+            --color-card-bg: #FFFFFF;
+            --color-card-shadow: rgba(0, 0, 0, 0.08);
+            --color-avatar-bg: #E0E0E0;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-background); /* Fondo claro */
+            color: var(--color-text-dark); /* Texto oscuro */
+            line-height: 1.6;
+        }
+
+        .simple-header {
+            padding: 20px 40px;
+            background-color: var(--color-background); /* Fondo claro */
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+        .logo-main-text {
+            font-weight: 500;
+            font-size: 1.4em;
+            letter-spacing: 2px;
+            color: var(--color-green-dark);
+        }
+        .logo-subtitle {
+            font-size: 0.6em;
+            font-weight: 400;
+            color: var(--color-text-dark); /* Texto oscuro */
+            letter-spacing: 0.2px;
+            margin-top: 2px;
+        }
+
+        /* --- SE ELIMINÓ EL BOTÓN "VOLVER AL INICIO" Y SUS ESTILOS --- */
+
+        .team-section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .team-section h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 4.5em;
+            color: var(--color-green-dark); /* Título en verde oscuro */
+            margin-bottom: 60px;
+            letter-spacing: 1px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .team-member {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background-color: var(--color-card-bg); /* Fondo blanco para las tarjetas */
+            padding: 20px;
+            border-radius: 12px; /* Bordes más redondeados */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 20px var(--color-card-shadow);
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--color-card-shadow);
+        }
+
+        .member-avatar {
+            width: 150px;
+            height: 150px;
+            background-color: var(--color-avatar-bg); /* Fondo gris claro */
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4em;
+            font-weight: 700;
+            color: var(--color-text-dark); /* Letras oscuras */
+        }
+
+        .member-info h3 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.6em;
+            margin: 0 0 5px 0;
+            color: var(--color-text-dark); /* Nombre en texto oscuro */
+        }
+
+        .member-info p {
+            font-size: 1em;
+            color: var(--color-text-secondary); /* Cargo en gris secundario */
+            margin: 0;
+            font-weight: 400;
+        }
+
+        /* --- Media Queries sin cambios, ya funcionan bien --- */
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 30px;
+            }
+            .team-section h1 {
+                font-size: 3.5em;
+            }
+            .member-avatar {
+                width: 120px;
+                height: 120px;
+                font-size: 3em;
+            }
+            .member-info h3 {
+                font-size: 1.4em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .team-section {
+                padding: 60px 20px;
+            }
+            .team-section h1 {
+                font-size: 2.5em;
+                margin-bottom: 40px;
+            }
+            .simple-header {
+                padding: 15px 20px;
+            }
+            .logo-main-text {
+                font-size: 1.2em;
+            }
+            .logo-subtitle {
+                font-size: 0.5em;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header class="simple-header">
+        <div class="logo">
+            <span class="logo-main-text">L.E.A.F.</span>
+            <span class="logo-subtitle">Landscape Ecology Analysis of Flowering</span>
+        </div>
+        </header>
+
+    <main>
+        <section class="team-section">
+            <h1>Nuestro Equipo</h1>
+            <div class="team-grid">
+                
+                <div class="team-member">
+                    <div class="member-avatar">AD</div>
+                    <div class="member-info">
+                        <h3>Ailed Duran</h3>
+                        <p>Desarrolladora</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-avatar">YG</div>
+                    <div class="member-info">
+                        <h3>Yael Garcia</h3>
+                        <p>Lider del Equipo</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-avatar">AS</div>
+                    <div class="member-info">
+                        <h3>Ashley Sanchez</h3>
+                        <p>Diseñadora</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-avatar">AC</div>
+                    <div class="member-info">
+                        <h3>Alejandro Castellanos</h3>
+                        <p>Investigador</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-avatar">VE</div>
+                    <div class="member-info">
+                        <h3>Vanessa Estrella</h3>
+                        <p>Investigadora</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-avatar">L</div>
+                    <div class="member-info">
+                        <h3>Leo Francisco</h3>
+                        <p>Desarrollador</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Objetivo - L.E.A.F.</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500&display=swap');
+
+        :root {
+            --color-background: #FDFDF2;
+            --color-main-yellow: #FFC107;
+            --color-accent-orange: #FF6F00;
+            --color-green-light: #8BC34A;
+            --color-green-dark: #388E3C;
+            --color-text-dark: #212121;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text-dark);
+        }
+        
+        .simple-header {
+            padding: 20px 40px;
+            background-color: var(--color-background);
+            display: flex;
+            /* Se quita justify-content: space-between; */
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* --- ESTILOS DEL LOGO --- */
+        .logo {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+        .logo-main-text {
+            font-weight: 500;
+            font-size: 1.4em;
+            letter-spacing: 2px;
+            color: var(--color-green-dark);
+        }
+        .logo-subtitle {
+            font-size: 0.6em;
+            font-weight: 400;
+            color: var(--color-text-dark);
+            letter-spacing: 0.2px;
+            margin-top: 2px;
+        }
+        
+        /* Se eliminó la clase .back-link */
+
+        .about-details-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text { flex: 1.2; }
+        .about-text h1 { font-family: 'Merriweather', serif; font-size: 3.5em; color: var(--color-text-dark); margin-top: 0; }
+        .about-text p { font-size: 1.1em; line-height: 1.8; text-align: justify; margin-bottom: 1.5em; }
+        .about-visual { flex: 1; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .about-visual img { width: 100%; height: auto; display: block; transition: transform 0.4s ease; }
+        .about-visual:hover img { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <header class="simple-header">
+        <div class="logo">
+            <span class="logo-main-text">L.E.A.F.</span>
+            <span class="logo-subtitle">Landscape Ecology Analysis of Flowering</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="about-details-section">
+            <div class="about-text">
+                <h1>Nuestro Objetivo</h1>
+                <p>
+                    El objetivo de este proyecto es diseñar una plataforma de monitoreo y análisis climático que proporcione información detallada sobre las condiciones atmosféricas diurnas y nocturnas, con el fin de apoyar la predicción fenológica de la flora y la evaluación ambiental en regiones específicas de México.
+                </p>
+                <p>
+                    Al integrar estos datos con modelos de aprendizaje automático y sensores remotos, el sistema permitirá correlacionar condiciones climáticas con eventos de floración y polinización, facilitando la toma de decisiones en conservación, agricultura de precisión y gestión ecológica.
+                </p>
+                </div>
+            <div class="about-visual">
+                <img src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?q=80&w=2896&auto=format&fit=crop" alt="Colección de plantas de interior en macetas blancas y grises">
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Impacto - L.E.A.F.</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500&display=swap');
+
+        :root {
+            --color-background: #FDFDF2;
+            --color-green-dark: #388E3C;
+            --color-text-dark: #212121;
+            --color-dark-green-bg: #1A531A;
+            --color-main-yellow: #FFC107;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text-dark);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Encabezado Consistente --- */
+        .simple-header {
+            padding: 20px 40px;
+            background-color: var(--color-background);
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+        .logo-main-text {
+            font-weight: 500;
+            font-size: 1.4em;
+            letter-spacing: 2px;
+            color: var(--color-green-dark);
+        }
+        .logo-subtitle {
+            font-size: 0.6em;
+            font-weight: 400;
+            color: var(--color-text-dark);
+            letter-spacing: 0.2px;
+            margin-top: 2px;
+        }
+
+        /* --- Contenedor principal de dos columnas --- */
+        .impact-container {
+            display: flex;
+            flex-grow: 1;
+        }
+
+        /* --- Columna Izquierda (Verde Oscuro) --- */
+        .impact-left {
+            flex: 1;
+            background-color: var(--color-dark-green-bg);
+            color: var(--color-background);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+        }
+        .impact-left h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 4.5em;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .impact-divider {
+            width: 80px;
+            height: 3px;
+            background-color: var(--color-main-yellow);
+            margin-top: 25px;
+            border: none;
+        }
+
+        /* --- Columna Derecha (Texto) --- */
+        .impact-right {
+            flex: 1.5;
+            background-color: var(--color-background);
+            color: var(--color-text-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 5%;
+        }
+        .impact-right p {
+            font-size: 1.1em;
+            line-height: 1.9;
+            text-align: justify;
+            max-width: 650px;
+            margin-bottom: 1.5em; /* Espacio entre párrafos */
+        }
+        .impact-right p:last-child {
+            margin-bottom: 0;
+        }
+
+
+        /* --- Responsividad --- */
+        @media (max-width: 800px) {
+            .impact-container {
+                flex-direction: column;
+            }
+            body {
+                height: auto;
+            }
+            .impact-left {
+                min-height: 40vh;
+                padding: 20px;
+            }
+            .impact-left h1 {
+                font-size: 3em;
+            }
+            .impact-right {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="simple-header">
+        <div class="logo">
+            <span class="logo-main-text">L.E.A.F.</span>
+            <span class="logo-subtitle">Landscape Ecology Analysis of Flowering</span>
+        </div>
+    </header>
+
+    <main class="impact-container">
+        <div class="impact-left">
+            <h1>Nuestro Impacto</h1>
+            <hr class="impact-divider">
+        </div>
+        <div class="impact-right">
+            <p>
+                Para la sociedad, provee una herramienta de agricultura de precisión que permite a los agricultores optimizar la polinización y la planificación de cosechas. Para el medio ambiente, ayuda a monitorear la salud de los ecosistemas y el hábitat de especies polinizadoras.
+            </p>
+            <p>
+                La relevancia de este proyecto radica en su capacidad para transformar datos ambientales complejos en conocimiento práctico y accesible, lo que justifica su valor. El proyecto permite predecir lo que sucederá, convirtiéndose en una herramienta para optimizar el proceso de cultivo y minimizar el desperdicio de recursos.
+            </p>
+        </div>
+    </main>
+
+</body>
+</html>
